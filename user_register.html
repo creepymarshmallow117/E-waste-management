@@ -26,7 +26,7 @@ body {
 form {
 	background-color: #FFFFFF;
 	display: flex;
-	align-items: center;
+	align-items: left;
 	justify-content: center;
 	flex-direction: column;
 	padding: 0 50px;
@@ -55,7 +55,7 @@ form {
 
 .sign-up-container {
 	left: 0;
-	width: 50%;
+	width: 100%;
 	z-index: 2;
 }
 
@@ -84,6 +84,22 @@ button {
 	text-transform: uppercase;
 	transition: transform 80ms ease-in;
 }
+
+select {
+	position: relative;
+  	font-family: Arial;
+  background-color: transparent;
+  border: 1px solid #17bd4e;
+  padding: 0 1em 0 0;
+  margin: 0;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: inherit;
+  line-height: inherit;
+  z-index: 1;
+
+}
     </style>
 </head>
 <body>
@@ -92,8 +108,8 @@ button {
         <div class="form-container sign-up-container">
             <form action="user_register.php" method="POST">
                 <input type="text" name="name" id="text" placeholder="name">
-                <select name="address" id="address" >
-                    <option>Address</option>
+                <select name="address" id="address">
+					<option value="Address">Address</option>
                     <option value="Kothrud">Kothrud</option>
                     <option value="Karve Nagar">Karve Nagar</option>
                     <option value="Katraj">Katraj</option>
@@ -101,12 +117,12 @@ button {
                 <input type="number" name="phone" id="" placeholder="contact number">
                 <input type="text" name="email" placeholder="email">
                 <input type="password" name="password" placeholder="password">
-                <!-- confirm Password -->
-                <label for="">Waste Type: </label>
+                <label for="">Generator Type: </label>
                 <select name="wtype" id="wtype">
+					
                     <option value="Personal">Personal</option>
                     <option value="Industrial">Industrial</option>
-                </select>
+                </select><br>
                 <button type="submit">Submit</button>
             </form>
         </div>
