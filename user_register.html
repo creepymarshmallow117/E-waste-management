@@ -13,7 +13,6 @@
 }
 
 body {
-	background: #f6f5f7;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -21,10 +20,11 @@ body {
 	font-family: 'Montserrat', sans-serif;
 	height: 100vh;
 	margin: -20px 0 50px;
+	background: -webkit-linear-gradient(to left, #ffffff, #38e772);
+	background: linear-gradient(to right, #ffffff, #38e772);
 }
 
 form {
-	background-color: #FFFFFF;
 	display: flex;
 	align-items: left;
 	justify-content: center;
@@ -89,7 +89,6 @@ select {
 	position: relative;
   	font-family: Arial;
   background-color: transparent;
-  border: 1px solid #17bd4e;
   padding: 0 1em 0 0;
   margin: 0;
   width: 100%;
@@ -100,6 +99,13 @@ select {
   z-index: 1;
 
 }
+.selectWrapper{
+  border-radius:36px;
+  display:inline-block;
+  overflow:hidden;
+  background:#cccccc;
+  border:1px solid #38e772;
+}
     </style>
 </head>
 <body>
@@ -108,21 +114,24 @@ select {
         <div class="form-container sign-up-container">
             <form action="user_register.php" method="POST">
                 <input type="text" name="name" id="text" placeholder="name">
+				<div class = "selectWrapper">
                 <select name="address" id="address">
 					<option value="Address">Address</option>
                     <option value="Kothrud">Kothrud</option>
                     <option value="Karve Nagar">Karve Nagar</option>
                     <option value="Katraj">Katraj</option>
                 </select>
+				</div>
                 <input type="number" name="phone" id="" placeholder="contact number">
                 <input type="text" name="email" placeholder="email">
                 <input type="password" name="password" placeholder="password">
                 <label for="">Generator Type: </label>
+				<div class = "selectWrapper">
                 <select name="wtype" id="wtype">
-					
                     <option value="Personal">Personal</option>
                     <option value="Industrial">Industrial</option>
-                </select><br>
+                </select>
+				</div><br>
                 <button type="submit">Submit</button>
             </form>
         </div>
