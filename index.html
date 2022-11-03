@@ -60,7 +60,8 @@ a {
 button {
 	border-radius: 20px;
 	border: 1px solid #17bd4e;
-	background-color: #17bd4e;
+	background: -webkit-linear-gradient(to right, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);
 	color: #FFFFFF;
 	font-size: 12px;
 	font-weight: bold;
@@ -174,8 +175,8 @@ input {
 
 .overlay {
 	background: #17bd4e;
-	background: -webkit-linear-gradient(to right, #17bd4e, #38e772);
-	background: linear-gradient(to right, #17bd4e, #38e772);
+	background: -webkit-linear-gradient(to right, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);
 	background-repeat: no-repeat;
 	background-size: cover;
 	background-position: 0 0;
@@ -251,7 +252,8 @@ input {
                 <input type="email" name= "email" placeholder="Email" />
                 <input type="password" name="password" placeholder="Password" />
                 <a href="#">Forgot your password?</a>
-                <button>Sign In</button>
+				<a href="facility_login.html">Facility Login</a>
+                <button id="SignIn">Sign In</button>
             </form>
         </div>
         <div class="overlay-container">

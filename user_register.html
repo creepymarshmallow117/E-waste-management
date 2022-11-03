@@ -20,8 +20,8 @@ body {
 	font-family: 'Montserrat', sans-serif;
 	height: 100vh;
 	margin: -20px 0 50px;
-	background: -webkit-linear-gradient(to left, #ffffff, #38e772);
-	background: linear-gradient(to right, #ffffff, #38e772);
+	background: -webkit-linear-gradient(to right, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);
 }
 
 form {
@@ -69,13 +69,15 @@ input {
 
 h1 {
 	font-weight: bold;
+	color:white;
 	margin: 0;
 }
 
 button {
 	border-radius: 20px;
-	border: 1px solid #17bd4e;
-	background-color: #17bd4e;
+	border: 1px solid;
+	background: -webkit-linear-gradient(to right, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);
 	color: #FFFFFF;
 	font-size: 12px;
 	font-weight: bold;
@@ -88,7 +90,8 @@ button {
 select {
 	position: relative;
   	font-family: Arial;
-  background-color: transparent;
+  background-color: white;
+  border:0px solid;
   padding: 0 1em 0 0;
   margin: 0;
   width: 100%;
@@ -104,12 +107,12 @@ select {
   display:inline-block;
   overflow:hidden;
   background:#cccccc;
-  border:1px solid #38e772;
+  border:3px solid #38e772;
 }
     </style>
 </head>
 <body>
-    <h1>Register</h1>
+    <h1>Register</h1><br><br>
     <div class="container" id="container">
         <div class="form-container sign-up-container">
             <form action="user_register.php" method="POST">
