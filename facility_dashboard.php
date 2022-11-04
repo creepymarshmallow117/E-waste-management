@@ -172,7 +172,7 @@ h1 {
                 $result2 = mysqli_query($conn, $sql2);
                 while ($row2 = mysqli_fetch_assoc($result2)) {
                     echo '<tr><td>' . $row2["cust_name"] . '</td><td>' . $row2["wname"] . '</td><td>' . $row2["qty"] . '</td>';
-                    if($total>=100)
+                    if($total>=100){
                         ?>
                         <?php if($row2['is_collected'] == False){ ?>
                             <td><a href="facility_dashboard.php?id='<?php echo $row2["id"]?>'&type=<?php echo 0; ?>">Collect</a></td>
@@ -188,7 +188,7 @@ h1 {
                             <?php }else{?>
                                 <td><a href="facility_dashboard.php?id='<?php echo $row2["id"];?>'&type=<?php echo 1; ?>">Recycle</a></td>
                                 <td><a href="facility_dashboard.php?id='<?php echo $row2["id"];?>'&type=<?php echo 2; ?>">Delete</a></td></tr>
-                            <?php  }  }?>
+                            <?php  }  } }?>
                     <?php
                 }
                 ?>
