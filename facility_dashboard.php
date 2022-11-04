@@ -8,6 +8,79 @@
 
     <title>Document</title>
     <style>
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+
+* {
+	box-sizing: border-box;
+}
+        html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	background: -webkit-linear-gradient(to right, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);
+	font-family: sans-serif;
+	font-weight: 100;
+}
+
+.container {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+table {
+    border-radius: 20px;
+	width: 800px;
+    background: white;
+	border-collapse: collapse;
+	overflow: hidden;
+	box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+th,
+td {
+	padding: 15px;
+	background-color: rgba(255,255,255,0.2);
+	color: black;
+}
+
+th {
+	text-align: left;
+}
+
+thead {
+	th {
+		background-color: #55608f;
+	}
+}
+
+tbody {
+	tr {
+		&:hover {
+			background-color: rgba(255,255,255,0.3);
+		}
+	}
+	td {
+		position: relative;
+		&:hover {
+			&:before {
+				content: "";
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: -9999px;
+				bottom: -9999px;
+				background-color: rgba(255,255,255,0.2);
+				z-index: -1;
+			}
+		}
+	}
+}
         a:link, a:visited {
 	border-radius: 20px;
   background-color: white;
@@ -24,6 +97,14 @@ a:hover, a:active {
 	background: linear-gradient(to right, #ffe600, #17bd4e);	
   color: white;
 }
+
+h1 {
+	font-weight: bold;
+	margin: 0;
+    color: black;
+    align:center;
+}
+
     </style>
 </head>
 <body>
@@ -45,23 +126,30 @@ a:hover, a:active {
         $total = $total + ($cost*$row['qty']);
 
     }
-    if(isset($_GET['cust_name'])){
-        echo '<h1>customer is set</h1>';
+    if(isset($_GET['id'])){
+        if(isset($_GET['type']) && $_GET['type'] == 0){
+            $updateQuery = "UPDATE pickup SET is_collected = True WHERE id = ".$_GET["id"]."";
+            if(mysqli_query($conn, $updateQuery)){
+                echo '<script>window.alert("collection confirmed");</script>';
+            }
+        }
         if(isset($_GET['type']) && $_GET['type'] == 1){
-            echo '<h1>in update</h1>';
+            $updateQuery = "UPDATE pickup SET sent_for_recycle = True WHERE id = ".$_GET["id"]."";
+            if(mysqli_query($conn, $updateQuery)){
+                echo '<script>window.alert("put for recycling");</script>';
+            }
         }
         else if(isset($_GET['type']) && $_GET['type'] == 2){
-            echo '<h1>in delete</h1>';
+            $updateQuery = "UPDATE pickup SET sent_to_decompose= True WHERE id = ".$_GET["id"]."";
+            if(mysqli_query($conn, $updateQuery)){
+                echo '<script>window.alert("put for decomposition");</script>';
+            }
         }
     }
-echo $total;
     ?>
-    <!-- Display data for sorting -->
-
-    <h3>Examine</h3>
-
     <div class="container">
         <table class="table table-bordered table-hover">
+        <h1>Waste Segeragation</h1><br>
             <thead>
                 <tr>
                     <th scope="col">Customer Name</th>
@@ -69,8 +157,10 @@ echo $total;
                     <th scope="col">Quantity</th>
                     <?php
                        if($total>=100){
-                        echo '<th scope="col">Recycle</th>
-                                <th scope="col">Decompose</th>';
+                        echo '
+                            <th scope="col">Collection</th>
+                            <th scope="col">Recycle</th>
+                            <th scope="col">Decompose</th>';
                        } 
                     ?>
 
@@ -84,8 +174,21 @@ echo $total;
                     echo '<tr><td>' . $row2["cust_name"] . '</td><td>' . $row2["wname"] . '</td><td>' . $row2["qty"] . '</td>';
                     if($total>=100)
                         ?>
-                        <td><a href="facility_dashboard.php?cust_name='<?php echo $row2["cust_name"]?>'&type=<?php echo 1; ?>">Update</a></td>
-                        <td><a href="facility_dashboard.php?cust_name='<?php echo $row2["cust_name"]?>'&type=<?php echo 2; ?>">Delete</a></td></tr>
+                        <?php if($row2['is_collected'] == False){ ?>
+                            <td><a href="facility_dashboard.php?id='<?php echo $row2["id"]?>'&type=<?php echo 0; ?>">Collect</a></td>
+                        <?php }else{ ?>
+                            <td>Collected</td>
+                            <?php if($row2["sent_for_recycle"] == True){ ?>
+                                    <td>Confirmed for recycling</td>
+                                    <td>NA</td></tr>
+                            <?php 
+                                }else if($row2['sent_to_decompose'] == True){?>
+                                    <td>NA</td>
+                                    <td>Confirmed for decomposition</td></tr>
+                            <?php }else{?>
+                                <td><a href="facility_dashboard.php?id='<?php echo $row2["id"];?>'&type=<?php echo 1; ?>">Recycle</a></td>
+                                <td><a href="facility_dashboard.php?id='<?php echo $row2["id"];?>'&type=<?php echo 2; ?>">Delete</a></td></tr>
+                            <?php  }  }?>
                     <?php
                 }
                 ?>
