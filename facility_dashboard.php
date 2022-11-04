@@ -7,6 +7,24 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
     <title>Document</title>
+    <style>
+        a:link, a:visited {
+	border-radius: 20px;
+  background-color: white;
+  color: black;
+  border: 2px solid #17bd4e;
+  padding: 5px 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+a:hover, a:active {
+	background: -webkit-linear-gradient(to right, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);	
+  color: white;
+}
+    </style>
 </head>
 <body>
     <?php
@@ -25,53 +43,22 @@
             $cost=2;
         }
         $total = $total + ($cost*$row['qty']);
-}
+
+    }
+    if(isset($_GET['cust_name'])){
+        echo '<h1>customer is set</h1>';
+        if(isset($_GET['type']) && $_GET['type'] == 1){
+            echo '<h1>in update</h1>';
+        }
+        else if(isset($_GET['type']) && $_GET['type'] == 2){
+            echo '<h1>in delete</h1>';
+        }
+    }
 echo $total;
     ?>
-
-    <h3><button id="myBtn" onclick="reqTruck()">Request Pickup</button></h3>
-
-
-
-    <script>
-        document.getElementById("myBtn").disabled = true;
-    </script>
-
-
-
-    <?php
-    if($total>=100){
-       echo '<script>document.getElementById("myBtn").disabled = false;</script>';
-    }
-    ?>
-
-    <script>
-        function reqTruck(){
-            <?php
-            $sql = "select * from pickup where location='Kothrud'";
-            $result = mysqli_query($conn, $sql);
-            while ($row = mysqli_fetch_assoc($result)){
-                $cust_name = $row['cust_name'];
-                $phone = $row['phone'];
-                $email = $row['email'];
-                $location = $row['location'];
-                $wname = $row['wname'];
-                $qty = $row['qty'];
-                $sql1 = "Insert into facility_center(cust_name, phone, email, location, wname, qty) values ('$cust_name', '$phone', '$email', '$location','$wname', '$qty')";
-                mysqli_query($conn, $sql1);
-
-                // delete from pickup table
-                    }
-                    
-                    
-            ?>
-            alert("Pickup initiated successfully!");
-        }
-    
-    </script>
     <!-- Display data for sorting -->
 
-    <h3 align="center">Examine</h3>
+    <h3>Examine</h3>
 
     <div class="container">
         <table class="table table-bordered table-hover">
@@ -80,18 +67,26 @@ echo $total;
                     <th scope="col">Customer Name</th>
                     <th scope="col">Waste Name</th>
                     <th scope="col">Quantity</th>
-                    <th scope="col">Recycle</th>
-                    <th scope="col">Decompose</th>
-
+                    <?php
+                       if($total>=100){
+                        echo '<th scope="col">Recycle</th>
+                                <th scope="col">Decompose</th>';
+                       } 
+                    ?>
 
                 </tr>
             </thead>
             <tbody>
                 <?php
-                $sql2 = "Select * from facility_center";
+                $sql2 = "Select * from pickup";
                 $result2 = mysqli_query($conn, $sql2);
                 while ($row2 = mysqli_fetch_assoc($result2)) {
-                    echo '<tr><td>' . $row2["cust_name"] . '</td><td>' . $row2["wname"] . '</td><td>' . $row2["qty"] . '</td><td> <button type="button" class="btn btn-primary" onclick="#"><a href="#" class="text-light">Update</a></button> </td><td><button type="button" class="btn btn-danger" onclick="#"><a href="#" class="text-light">Delete</a></button></td></tr>';
+                    echo '<tr><td>' . $row2["cust_name"] . '</td><td>' . $row2["wname"] . '</td><td>' . $row2["qty"] . '</td>';
+                    if($total>=100)
+                        ?>
+                        <td><a href="facility_dashboard.php?cust_name='<?php echo $row2["cust_name"]?>'&type=<?php echo 1; ?>">Update</a></td>
+                        <td><a href="facility_dashboard.php?cust_name='<?php echo $row2["cust_name"]?>'&type=<?php echo 2; ?>">Delete</a></td></tr>
+                    <?php
                 }
                 ?>
             </tbody>

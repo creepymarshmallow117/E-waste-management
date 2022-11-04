@@ -240,7 +240,22 @@ input {
 	width: 40px;
 }
 
+a:link, a:visited {
+	border-radius: 20px;
+  background-color: white;
+  color: black;
+  border: 2px solid #17bd4e;
+  padding: 5px 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
 
+a:hover, a:active {
+	background: -webkit-linear-gradient(to right, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);	
+  color: white;
+}
     </style>
 </head>
 <body>
@@ -251,9 +266,9 @@ input {
                 <h1>Sign in</h1>
                 <input type="email" name= "email" placeholder="Email" />
                 <input type="password" name="password" placeholder="Password" />
-                <a href="#">Forgot your password?</a>
-				<a href="facility_login.html">Facility Login</a>
                 <button id="SignIn">Sign In</button>
+				<a href="#">Forgot your password?</a>
+				<a href="facility_login.html">Facility Login</a>
             </form>
         </div>
         <div class="overlay-container">
