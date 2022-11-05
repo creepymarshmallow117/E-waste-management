@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <title>Document</title>
+    
     <style>
         * {
 	box-sizing: border-box;
@@ -17,7 +18,7 @@ body {
 	align-items: center;
 	flex-direction: column;
 	font-family: 'Montserrat', sans-serif;
-	height: 100vh;
+	height: fit-content;
 	margin: -40px 0 50px;
 }
 .container {
@@ -49,9 +50,9 @@ form {
 
 button {
 	display: inline;
-	border-radius: 10px;
-	border: 1px solid white;
-	background-color: #38e772;
+	border-radius: 20px;
+	border: 2px solid white;
+	background-color: #17bd4e;
 	color: #FFFFFF;
 	font-size: 14px;
 	font-weight: bold;
@@ -62,6 +63,7 @@ button {
 }
 button:hover{
 	color: green;
+  border: 1px solid #17bd4e;
 	background-color: white;
 }
 
@@ -109,6 +111,7 @@ select {
   /* border:0px solid #38e772; */
 }
 .logout-btn{
+  margin-top: 70px;
     margin-left: 70%;
 	margin-bottom: 30px;
 }
@@ -129,11 +132,28 @@ select {
   border-radius: 50%;
 }
 
+.circle-wrap .circled .maskd,
+.circle-wrap .circled .filld {
+  width: 150px;
+  height: 150px;
+  position: absolute;
+  border-radius: 50%;
+}
+
 .mask .fill {
   clip: rect(0px, 75px, 150px, 0px);
   background-color: #38e772;
 }
+
+.maskd .filld {
+  clip: rect(0px, 75px, 150px, 0px);
+  background-color: #38e772;
+}
 .circle-wrap .circle .mask {
+  clip: rect(0px, 150px, 150px, 75px);
+}
+
+.circle-wrap .circled .maskd {
   clip: rect(0px, 150px, 150px, 75px);
 }
 
@@ -143,12 +163,27 @@ select {
   transform: rotate(var(--recy));
 }
 
+.maskd.fulld,
+.circled .filld {
+  animation: filld ease-in-out 3s;
+  transform: rotate(var(--deco));
+}
+
 @keyframes fill{
   0% {
     transform: rotate(0deg);
   }
   100% {
     transform: rotate(var(--recy));
+  }
+}
+
+@keyframes filld{
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(var(--deco));
   }
 }
 .circle-wrap .inside-circle {
@@ -167,44 +202,19 @@ select {
   font-size: 2em;
 }
 
+tr:hover{
+  background: white;
+  border: 1px solid #17bd4e;
+}
+
     </style>
-    <script>
-       function formDisplay(){
-            var A = document.getElementById("achievement");
-            A.style.display = "none";
-            var B = document.getElementById("request");
-            B.style.display = "none";
-            var T = document.getElementById("formtag"),
-            displayValue = "";
-            T.style.display = displayValue;
-        }
-
-        function closeReq(){
-            var A = document.getElementById("achievement");
-            A.style.display = "";
-            var B = document.getElementById("request");
-            B.style.display = "";
-            var T = document.getElementById("formtag");
-            T.style.display = "none";
-        }
-
-        function achive(){
-            var C = document.getElementById("achive");
-            C.style.display = "";
-            var A = document.getElementById("achievement");
-            A.style.display = "none";
-            var B = document.getElementById("request");
-            B.style.display = "none";
-            var T = document.getElementById("formtag");
-            T.style.display = "none";
-        }
-    </script>
+     <script src="pickup.js"></script>
 </head>
 <body>
 <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
     <div class="container">
         <br>
-    <h2>WELCOME <br><?php 
+    <h2>Welcome <?php 
     include 'sqlconn.php';
     $email = $_GET["email"];
     $sql = "select * from user where email='$email'";
@@ -235,12 +245,26 @@ select {
     </form>
     <button class="backBtn" onclick="closeReq()">Back</button>
     </div>
+
+
     <div id="achive" style="display: none;"> 
         <h3 style="margin-top: 50px;">Your Contribution towards Environment</h3>  
         <?php
         $sql1 = "select wname, qty from recycle where cust_email = '$email'";
         $result1 = mysqli_query($conn, $sql1);
-        $total = 0;
+        if($result1 == false)
+        {
+          echo '<script>
+          if ( document.getElementById("achievement") )
+            document.getElementById("achievement").style.display="none";
+             </script>';
+        }
+        else{
+          echo '<script>
+          if ( document.getElementById("achievement") )
+              document.getElementById("achievement").style.display="";
+           </script>';
+          $total = 0;
         while ($row = mysqli_fetch_assoc($result1)) {
             if($row['wname'] == "Computer"){
                 $cost=10;
@@ -253,29 +277,80 @@ select {
             }
             $total = $total + ($cost*$row['qty']);
         }
+        }
+        
         
         $sql2 = "select wname, qty from recycle where cust_email = '$email' and type='recycle'";
         $result2 = mysqli_query($conn, $sql2);
-        $recycle = 0;
-        while ($row = mysqli_fetch_assoc($result2)) {
-            if($row['wname'] == "Computer"){
-                $cost=10;
-            }
-            else if($row['wname'] == "Phone"){
-                $cost=5;
-            }
-            else if($row['wname'] == "Powerbank"){
-                $cost=2;
-            }
-            $recycle = $recycle + ($cost*$row['qty']);
+        if($result2 == false)
+        {
+          echo '<script>
+           </script>';
         }
-        $recy =round(($recycle / $total)* 100);
-        $styleper = (((360/100) * $recy)/2)."deg";
-        echo "<script>
-        document.documentElement.style.setProperty('--recy', '$styleper'); 
-              </script>";
+        else{
+          echo '<script>
+          
+           </script>';
+          $recycle = 0;
+          while ($row = mysqli_fetch_assoc($result2)) {
+              if($row['wname'] == "Computer"){
+                  $cost=10;
+              }
+              else if($row['wname'] == "Phone"){
+                  $cost=5;
+              }
+              else if($row['wname'] == "Powerbank"){
+                  $cost=2;
+              }
+              $recycle = $recycle + ($cost*$row['qty']);
+  
+          }
+          $recy =round(($recycle / $total)* 100);
+          $styleper = (((360/100) * $recy)/2)."deg";
+          echo "<script>
+          document.documentElement.style.setProperty('--recy', '$styleper'); 
+                </script>";
+        }
+        
+
+        
+
+              $sql3 = "select wname, qty from recycle where cust_email = '$email' and type='decompose'";
+              $result3 = mysqli_query($conn, $sql3);
+              if($result == false)
+              {
+                echo '<script>
+                
+                 </script>';
+              }
+              else{
+                echo '<script>
+                if ( document.getElementById("achievement") )
+            document.getElementById("achievement").style.display="";
+                </script>';
+                $decompose = 0;
+              while ($row = mysqli_fetch_assoc($result3)) {
+                  if($row['wname'] == "Computer"){
+                      $cost=10;
+                  }
+                  else if($row['wname'] == "Phone"){
+                      $cost=5;
+                  }
+                  else if($row['wname'] == "Powerbank"){
+                      $cost=2;
+                  }
+                  $decompose = $decompose + ($cost*$row['qty']);
+      
+              }
+              $deco =round(($decompose / $total)* 100);
+              $styleperdeco = (((360/100) * $deco)/2)."deg";
+              echo "<script>
+              document.documentElement.style.setProperty('--deco', '$styleperdeco'); 
+                    </script>";
+              }
+
         ?>
-        <div class="col_sep">
+        <div id="col_sep">
           <div class="recycle_round">
             <h3 style="margin-top: 50px; margin-left: -320px;">Recycled</h3>
             <div class="circle-wrap">
@@ -286,15 +361,56 @@ select {
                 <div class="mask full">
                   <div class="fill"></div>
                 </div>
-                <div class="inside-circle"> <?php echo $recy;?>% </div>
+                <div class="inside-circle"> <?php if($result2 == true) 
+                                                      echo $recy;?>% </div>
               </div>
             </div>
           </div>
           <div class="decompose_round">
-
+          <h3 style="margin-top: -205px; margin-left: 320px;">Decomposed</h3>
+            <div class="circle-wrap" style="margin-left: 430px;">
+              <div class="circled">
+                <div class="maskd half">
+                  <div class="filld"></div>
+                </div>
+                <div class="maskd fulld">
+                  <div class="filld"></div>
+                </div>
+                <div class="inside-circle"> <?php if($result3 == true)
+                                                      echo $deco;?>% </div>
+              </div>
+            </div>
           </div>
         </div>
-        
+        <div id="detail" style="display: none;">
+          <div class="recycle_details">
+            <br><br>
+            <div>
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Waste Name</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Recycle / Decompose</th>
+                </tr>
+            </thead>
+            <tbody>
+            <?php
+              $sql4 = "Select wname, qty, type from recycle where cust_email='$email' order by type desc";
+              $result4 = mysqli_query($conn, $sql4);
+              while ($row2 = mysqli_fetch_assoc($result4)) {
+                  echo '<tr><td>' . $row2["wname"] . '</td><td>' . $row2["qty"] . '</td><td>' . $row2["type"] .'</td>';
+              }
+
+              ?>
+            </tbody>
+        </table>
+    </div>
+            
+          </div>
+        </div>
+        <button id="detail_btn" style="margin-top: 30px;" onclick="details()">Details</button><br>
+        <button style="margin-top: 20px;" onclick="backAchive()">Back</button>
 
 
     </div>
@@ -303,6 +419,6 @@ select {
     </div>
 
     
-
+   
 </body>
 </html>
