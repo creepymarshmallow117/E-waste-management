@@ -17,6 +17,15 @@
 * {
 	box-sizing: border-box;
 }
+.admin-btn{
+	display: inline;
+	margin-left: 70%;
+	margin-bottom: 30px;
+}
+button:hover{
+	color: #17bd4e;
+	background-color: white;
+}
 
 body {
 	background: #f6f5f7;
@@ -49,8 +58,11 @@ p {
 span {
 	font-size: 12px;
 }
+a{
+	text-decoration: none;
+}
 
-a {
+.link-color {
 	color: #333;
 	font-size: 14px;
 	text-decoration: none;
@@ -80,6 +92,10 @@ button:focus {
 
 button.ghost {
 	background-color: transparent;
+	border-color: #FFFFFF;
+}
+button.ghost:hover {
+	background-color: white;
 	border-color: #FFFFFF;
 }
 
@@ -238,19 +254,22 @@ input {
 	height: 40px;
 	width: 40px;
 }
+.link-color:hover{
+	color:green;
+}
 
 
     </style>
 </head>
 <body>
-
+	<button class="admin-btn" onclick="window.location.href='facility_login.html'">Admin Login </button>
     <div class="container" id="container">
         <div class="form-container sign-in-container">
             <form action="login.php" method = "POST">
                 <h1>Sign in</h1>
                 <input type="email" name= "email" placeholder="Email" />
                 <input type="password" name="password" placeholder="Password" />
-                <a href="#">Forgot your password?</a>
+                <a href="#" class="link-color">Forgot your password?</a>
                 <button>Sign In</button>
             </form>
         </div>

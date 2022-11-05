@@ -5,20 +5,120 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	font-family: 'Montserrat', sans-serif;
+	height: 100vh;
+	margin: -20px 0 50px;
+	background: -webkit-linear-gradient(to left, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);
+}
+
+form {
+	display: flex;
+	align-items: left;
+	justify-content: center;
+	flex-direction: column;
+	padding: 0 50px;
+	height: 100%;
+	text-align: center;
+}
+
+.container {
+	background-color: #fff;
+	border-radius: 10px;
+  	box-shadow: 0 14px 28px rgba(0,0,0,0.25), 
+			0 10px 10px rgba(0,0,0,0.22);
+	position: relative;
+	overflow: hidden;
+	width: 768px;
+	max-width: 100%;
+	min-height: 480px;
+}
+
+.form-container {
+	position: absolute;
+	top: 0;
+	height: 100%;
+	transition: all 0.6s ease-in-out;
+}
+
+.sign-in-container {
+	left: 0;
+	width: 100%;
+	z-index: 2;
+}
+
+input {
+	background-color: #eee;
+	border: none;
+	padding: 12px 15px;
+	margin: 8px 0;
+	width: 100%;
+}
+
+h1 {
+	font-weight: bold;
+	color: white;
+	margin: 0;
+}
+
+button {
+	border-radius: 20px;
+	border: 0px solid;
+	background: -webkit-linear-gradient(to right, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);
+	color: #FFFFFF;
+	font-size: 12px;
+	font-weight: bold;
+	padding: 12px 45px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	transition: transform 80ms ease-in;
+}
+
+a:link, a:visited {
+	border-radius: 20px;
+  background-color: white;
+  color: black;
+  border: 2px solid #17bd4e;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+a:hover, a:active {
+	background: -webkit-linear-gradient(to right, #ffe600, #17bd4e);
+	background: linear-gradient(to right, #ffe600, #17bd4e);	
+  color: white;
+}
+    </style>
 </head>
 <body>
-    <h1>Facility Login</h1>
-
+    <h1>Facility Login</h1><br>
+    <div class="container" id="container">
+    <div class="form-container sign-in-container">
     <form action="facility_login.php" method="post">
-    <label for="email">Email</label>
-        <input type="text" name="email"><br>
-        <label for="password">Password</label>
-        <input type="password" name="password">
-        <input type="submit" value="Submit">
+        <input type="text" name="email" placeholder="Email"><br>
+        <input type="password" name="password" placeholder="Password">
+		<br>
+        <button type="submit">Submit</button>
+		<br>
+        <a href="user_register.html">create facility account</a></br>
+        <a href="index.html">Generator login</a>
     </form>
-    <br><br>
-        <a href="user_register.html">register user</a>
-    <br><br><br>
-    <a href="index.html">Home</a>
+    </div>
+    </div>
 </body>
 </html>
