@@ -14,7 +14,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     alert('Login successful!');
     
  </script>";
-        header("refresh:0.2;url=facility_dashboard.php");
+        header("refresh:0.2;url=facility_dashboard.php?email=$email");
         break;
     }else{
         echo '<script>window.alert("Incorrect email Password"); 

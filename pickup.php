@@ -114,10 +114,11 @@ select {
   background:#cccccc;
   border:3px solid #38e772;
 }
-    </style>
+
+</style>
 </head>
 <body>
-    
+	<a href="GenWasteGenHistory.php?email='<?php echo $_GET["email"] ?>'">Check waste disposal history</a>
     <h1>Request Collection</h1>
     <br><br>
     <div class="container" id="container">

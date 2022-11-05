@@ -148,6 +148,7 @@ h1 {
     }
     ?>
     <div class="container">
+    <a href="WasteColHistory.php?email='<?php echo $_GET["email"] ?>'">Check waste collection history</a>
         <table class="table table-bordered table-hover">
         <h1>Waste Segeragation</h1><br>
             <thead>
