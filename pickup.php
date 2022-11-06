@@ -8,7 +8,10 @@
     <title>Document</title>
     
     <style>
-        * {
+      @import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+      
+        
+      * {
 	box-sizing: border-box;
 }
 body {
@@ -51,16 +54,17 @@ form {
 button {
 	display: inline;
 	border-radius: 20px;
-	border: 2px solid white;
+	border: 1px solid white;
 	background-color: #17bd4e;
 	color: #FFFFFF;
-	font-size: 14px;
-	font-weight: bold;
+  font-size: 12px;
+	font-weight:bold;
 	padding: 12px 45px;
 	letter-spacing: 1px;
 	text-transform: uppercase;
 	transition: transform 80ms ease-in;
 }
+
 button:hover{
 	color: green;
   border: 1px solid #17bd4e;
@@ -214,14 +218,14 @@ tr:hover{
 <button class="logout-btn" onclick="window.location.href='index.html'">Logout</button>
     <div class="container">
         <br>
-    <h2>Welcome <?php 
+    <h1>Welcome <?php 
     include 'sqlconn.php';
     $email = $_GET["email"];
     $sql = "select * from user where email='$email'";
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
     
-    echo $row['name'];?></h2>
+    echo $row['name'];?></h1>
 
 
 

@@ -13,7 +13,7 @@ while ($row = mysqli_fetch_assoc($result)) {
         echo 'success';
         break;
     }else{
-        echo '<script>window.alert("Incorrect email Password"); 
+        echo '<script>alert("Incorrect email Password"); 
         window.location = "index.html";
          </script>';
         
