@@ -1,7 +1,7 @@
 <html>
     <?php
         include 'sqlconn.php';
-        $sql = "SELECT * FROM pickup WHERE email=".$_GET["email"]."";
+        $sql = "SELECT waste_types.waste_type as wname, pickup.qty as qty FROM pickup INNER JOIN waste_types ON waste_types.waste_id = pickup.wid AND email=".$_GET["email"]."";
         $result = mysqli_query($conn, $sql);
 
     ?>

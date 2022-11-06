@@ -110,37 +110,37 @@ h1 {
 <body>
     <?php
         include 'sqlconn.php';
-        $sql = "select * from pickup where location='Kothrud'";
+        $sql = "select * from pickup";
         $result = mysqli_query($conn, $sql);
         $total = 0;
         while ($row = mysqli_fetch_assoc($result)) {
-        if($row['wname'] == "Computer"){
-            $cost=10;
-        }
-        else if($row['wname'] == "Phone"){
+        if($row['wid'] == 1){
             $cost=5;
         }
-        else if($row['wname'] == "Powerbank"){
-            $cost=2;
+        else if($row['wid'] == 2){
+            $cost=10;
+        }
+        else if($row['wid'] == 3){
+            $cost=20;
         }
         $total = $total + ($cost*$row['qty']);
 
     }
     if(isset($_GET['id'])){
         if(isset($_GET['type']) && $_GET['type'] == 0){
-            $updateQuery = "UPDATE pickup SET is_collected = True WHERE id = ".$_GET["id"]."";
+            $updateQuery = "UPDATE pickup SET is_collected = True, collection_date ='".date('y-m-d'). "' WHERE id = ".$_GET["id"]."";
             if(mysqli_query($conn, $updateQuery)){
                 echo '<script>window.alert("collection confirmed");</script>';
             }
         }
         if(isset($_GET['type']) && $_GET['type'] == 1){
-            $updateQuery = "UPDATE pickup SET sent_for_recycle = True WHERE id = ".$_GET["id"]."";
+            $updateQuery = "UPDATE pickup SET recycle_decompose = 1 WHERE id = ".$_GET["id"]."";
             if(mysqli_query($conn, $updateQuery)){
                 echo '<script>window.alert("put for recycling");</script>';
             }
         }
         else if(isset($_GET['type']) && $_GET['type'] == 2){
-            $updateQuery = "UPDATE pickup SET sent_to_decompose= True WHERE id = ".$_GET["id"]."";
+            $updateQuery = "UPDATE pickup SET recycle_decompose = 2 WHERE id = ".$_GET["id"]."";
             if(mysqli_query($conn, $updateQuery)){
                 echo '<script>window.alert("put for decomposition");</script>';
             }
@@ -148,7 +148,7 @@ h1 {
     }
     ?>
     <div class="container">
-    <a href="WasteColHistory.php?email='<?php echo $_GET["email"] ?>'">Check waste collection history</a>
+    <a href="WasteColHistory.php?email='<?php echo $_GET["email"] ?>'">Check collection history</a>
         <table class="table table-bordered table-hover">
         <h1>Waste Segeragation</h1><br>
             <thead>
@@ -169,26 +169,26 @@ h1 {
             </thead>
             <tbody>
                 <?php
-                $sql2 = "Select * from pickup";
+                $sql2 = "Select pickup.id as id, pickup.email as email, pickup.qty as qty, pickup.is_collected as is_collected, pickup.recycle_decompose recycle_decompose, waste_types.waste_type as wname from pickup INNER JOIN waste_types on waste_types.waste_id = pickup.wid";
                 $result2 = mysqli_query($conn, $sql2);
                 while ($row2 = mysqli_fetch_assoc($result2)) {
-                    echo '<tr><td>' . $row2["cust_name"] . '</td><td>' . $row2["wname"] . '</td><td>' . $row2["qty"] . '</td>';
+                    echo '<tr><td>' . $row2["email"] . '</td><td>' . $row2["wname"] . '</td><td>' . $row2["qty"] . '</td>';
                     if($total>=100){
                         ?>
                         <?php if($row2['is_collected'] == False){ ?>
-                            <td><a href="facility_dashboard.php?id='<?php echo $row2["id"]?>'&type=<?php echo 0; ?>">Collect</a></td>
+                            <td><a href="facility_dashboard.php?email='<?php echo $_GET['email'] ?>'&id='<?php echo $row2["id"]?>'&type=<?php echo 0; ?>">Collect</a></td>
                         <?php }else{ ?>
                             <td>Collected</td>
-                            <?php if($row2["sent_for_recycle"] == True){ ?>
+                            <?php if($row2["recycle_decompose"] == 1){ ?>
                                     <td>Confirmed for recycling</td>
                                     <td>NA</td></tr>
                             <?php 
-                                }else if($row2['sent_to_decompose'] == True){?>
+                                }else if($row2['recycle_decompose'] == 2){?>
                                     <td>NA</td>
                                     <td>Confirmed for decomposition</td></tr>
                             <?php }else{?>
-                                <td><a href="facility_dashboard.php?id='<?php echo $row2["id"];?>'&type=<?php echo 1; ?>">Recycle</a></td>
-                                <td><a href="facility_dashboard.php?id='<?php echo $row2["id"];?>'&type=<?php echo 2; ?>">Delete</a></td></tr>
+                                <td><a href="facility_dashboard.php?email='<?php echo $_GET['email'] ?>'&id='<?php echo $row2["id"];?>'&type=<?php echo 1; ?>">Recycle</a></td>
+                                <td><a href="facility_dashboard.php?email='<?php echo $_GET['email'] ?>'&id='<?php echo $row2["id"];?>'&type=<?php echo 2; ?>">Decompose</a></td></tr>
                             <?php  }  } }?>
                     <?php
                 }

@@ -128,11 +128,16 @@ select {
     <br><br>
     <input type="text" value=<?php echo "\"" . $_GET["email"] . "\"" ?> name="useremail" readonly hidden>
         <div class = "selectWrapper">
-        <select name="wname" id="wname">
-            <option value="Computer">Computer</option>
-            <option value="Phone">Phone</option>
-            <option value="Powerbank">Power Bank</option>
-        </select>
+		<select name="wid" id="wid">
+        <?php 
+			include 'sqlconn.php';
+			$sql = "SELECT * FROM waste_types";
+			$result = mysqli_query($conn, $sql);
+			while($row2 = mysqli_fetch_assoc($result)){
+		?>
+        <option value='<?php echo $row2["waste_id"] ?>'><?php echo $row2["waste_type"] ?></option>
+		<?php } ?>
+		</select>
         </div><br>
         <label for="qty">Select Quantity</label>
         <input type="number" name="qty" id="qty"><br>

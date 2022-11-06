@@ -6,7 +6,7 @@
     <title>Document</title>
     <?php
         include 'sqlconn.php';
-        $sql = "SELECT * FROM pickup WHERE is_collected=True";
+        $sql = "SELECT waste_types.waste_type as wname, pickup.qty as qty FROM pickup INNER JOIN waste_types ON waste_types.waste_id = pickup.wid AND pickup.is_collected =True";
         $result = mysqli_query($conn, $sql);
 
     ?>
@@ -78,11 +78,40 @@ tbody {
 		}
 	}
 }
+
+select {
+	position: relative;
+  	font-family: Arial;
+  background-color: white;
+  border:0px solid;
+  padding: 0 1em 0 0;
+  margin: 0;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: inherit;
+  line-height: inherit;
+  z-index: 1;
+
+}
+.selectWrapper{
+  border-radius:36px;
+  display:inline-block;
+  overflow:hidden;
+  background:#cccccc;
+  border:3px solid #38e772;
+}
         </style>
 </head>
     <body>
     <div class="container">
     <h1>Waste generation history</h1>
+	<div class = "selectWrapper">
+	<select name="wtype" id="wtype">
+        <option value="Personal">Last Month</option>
+        <option value="Industrial">Industrial</option>
+    </select>
+	</div>
     <table class="table table-bordered table-hover">
     <thead>
             <tr>
