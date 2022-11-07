@@ -4,7 +4,7 @@
 $servername = "localhost";
 $dbusername = "root";
 $dbpassword = "";
-$dbname = "e_waste_management";
+$dbname = "ewaste";
 
 $conn = new mysqli($servername, $dbusername, $dbpassword, $dbname);
 
