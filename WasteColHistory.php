@@ -8,14 +8,20 @@
         include 'sqlconn.php';
         $sql = "SELECT waste_types.waste_type as wname, pickup.qty as qty FROM pickup INNER JOIN waste_types ON waste_types.waste_id = pickup.wid AND pickup.is_collected =True";
         $result = mysqli_query($conn, $sql);
-
+        if(isset($_POST['month_select'])){
+            echo '<h1>'.$_POST["month_select"].'</h1>';
+            $sql = "SELECT waste_types.waste_type as wname, pickup.qty as qty FROM pickup INNER JOIN waste_types ON waste_types.waste_id = pickup.wid AND pickup.is_collected = True AND collection_date LIKE '%".$_POST['month_select']."%' ";
+            $result = mysqli_query($conn, $sql);
+        }else{
+            echo "<h1>error</h1>";
+        }
     ?>
     <style>
                 body {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	flex-direction: column;
+	flex-direction: column;)
 	font-family: 'Montserrat', sans-serif;
 	height: 100vh;
 	margin: -20px 0 50px;
@@ -106,12 +112,12 @@ select {
     <body>
     <div class="container">
     <h1>Waste generation history</h1>
+    <form action="WasteColHistory.php" method="POST">
 	<div class = "selectWrapper">
-	<select name="wtype" id="wtype">
-        <option value="Personal">Last Month</option>
-        <option value="Industrial">Industrial</option>
-    </select>
+        <input type="month" id="month_select" name = "month_select">pick date</input>
 	</div>
+    <button type="submit">Confirm</button>
+</form>
     <table class="table table-bordered table-hover">
     <thead>
             <tr>

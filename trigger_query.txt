@@ -1,0 +1,20 @@
+delimiter $$
+create trigger pickup_status after update on pickup for each row
+BEGIN
+declare done int default 0;
+declare status int default 0;
+declare flag int default 0;
+declare c1 cursor for select is_collected from pickup;
+declare CONTINUE HANDLER for not found set done = 1;
+open c1;
+so: repeat 
+fetch c1 into status;
+if status = 1 then
+	set flag = 1;
+ELSE
+	set flag = 0;
+    leave so;
+end if;
+until done end repeat so;
+CLOSE c1;
+end $$

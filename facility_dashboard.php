@@ -189,6 +189,7 @@ h1 {
                             <?php }else{?>
                                 <td><a href="facility_dashboard.php?email='<?php echo $_GET['email'] ?>'&id='<?php echo $row2["id"];?>'&type=<?php echo 1; ?>">Recycle</a></td>
                                 <td><a href="facility_dashboard.php?email='<?php echo $_GET['email'] ?>'&id='<?php echo $row2["id"];?>'&type=<?php echo 2; ?>">Decompose</a></td></tr>
+                                
                             <?php  }  } }?>
                     <?php
                 }
