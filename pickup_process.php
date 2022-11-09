@@ -8,18 +8,12 @@ $qty = $_POST["qty"];
 $email = $_POST["useremail"];
 
 
-$sql1 = "select * from user";
+$sql1 = "select * from user WHERE email = '$email'";
 $result = mysqli_query($conn, $sql1);
-while ($row = mysqli_fetch_assoc($result)) {
-    if ($row['email'] == $email) {
-        $name = $row['name'];
-        $address = $row['address'];
-        $phone = $row['phone'];
-        break;
-    }
-}
+$row = mysqli_fetch_assoc($result);
+$address = $row['address'];
 
-$sql = "INSERT INTO pickup(email, wid, qty) VALUES ('$email','$wid', '$qty')";
+$sql = "INSERT INTO pickup(email, wid, qty, location) VALUES ('$email','$wid', '$qty','$address')";
 $run = mysqli_query($conn, $sql);
 if ($run == true) {
     echo "<script type='text/javascript'>
