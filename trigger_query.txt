@@ -1,5 +1,32 @@
-delimiter $$
-create trigger pickup_status after update on pickup for each row
+BEGIN
+declare done int default 0;
+declare status int default 0;
+declare flag int default 0;
+declare c1 cursor for select is_collected from pickup;
+declare continue handler for not found set done = 1;
+open c1;
+repeat
+fetch c1 into status;
+if status = 1 THEN
+ set flag = 1;
+ ELSE
+ set flag = 0;
+
+ end if;
+ 
+ until done end repeat;
+ close c1;
+ 
+ if flag=1 THEN
+update facility 
+set pickup_status = 1 
+where location = 'kothrud';
+end if;
+END
+
+
+
+
 BEGIN
 declare done int default 0;
 declare status int default 0;
@@ -17,4 +44,4 @@ ELSE
 end if;
 until done end repeat so;
 CLOSE c1;
-end $$
+end
