@@ -7,7 +7,6 @@ $address = $_POST["address"];
 $phone = $_POST["phone"];
 $email = $_POST["email"];
 $password = $_POST["password"];
-$wtype = $_POST["wtype"];
 
 
 $sql1 = "select * from user";
@@ -21,7 +20,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 }
         
 
-$sql = "INSERT INTO user(name, address, phone, email, password, wtype) VALUES ('$name', '$address', '$phone', '$email','$password', '$wtype')";
+$sql = "INSERT INTO user(name, address, phone, email, password) VALUES ('$name', '$address', '$phone', '$email','$password')";
 $run = mysqli_query($conn, $sql);
 if ($run == true) {
     echo '<script type="text/javascript">

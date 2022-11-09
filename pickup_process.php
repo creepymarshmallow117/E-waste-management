@@ -1,9 +1,12 @@
 <?php
-
+session_start();
+if (!isset($_SESSION["loggedIn"]) || !$_SESSION["loggedIn"]) {
+    header("Location: index.html");
+}
 
 
 include 'sqlconn.php';
-$wname = $_POST["wname"];
+$wid = $_POST["wid"];
 $qty = $_POST["qty"];
 $email = $_POST["useremail"];
 
@@ -19,14 +22,14 @@ while ($row = mysqli_fetch_assoc($result)) {
     }
 }
 
-$sql = "INSERT INTO pickup(cust_name, location, phone, email, wname, qty) VALUES ('$name', '$address', '$phone', '$email','$wname', '$qty')";
+$sql = "INSERT INTO pickup(email, wid, qty) VALUES ('$email','$wid', '$qty')";
 $run = mysqli_query($conn, $sql);
 if ($run == true) {
     echo "<script type='text/javascript'>
     alert('Pickup requested successfully!');
     
  </script>";
- header( "refresh:0.2;url=pickup.php?email=$email"); 
+ header( "refresh:0.2;url=pickup.php"); 
 } else {
     echo '<script> alert("Error while inserting") </script>';
 

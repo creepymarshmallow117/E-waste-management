@@ -6,6 +6,7 @@ function formDisplay(){
     var C = document.getElementById("formtag"),
     displayValue = "";
     C.style.display = displayValue;
+    document.getElementById("btn_status").style.display = "none";
 }
 
 function closeReq(){
@@ -15,6 +16,7 @@ function closeReq(){
     E.style.display = "";
     var F = document.getElementById("formtag");
     F.style.display = "none";
+    document.getElementById("btn_status").style.display = "";
 }
 
 function achive(){
@@ -32,6 +34,7 @@ function achive(){
     A.style.display = "none";
     var S = document.getElementById("detail_btn");
     S.style.display = "";
+    document.getElementById("btn_status").style.display = "none";
 }
 
 function backAchive(){
@@ -45,6 +48,8 @@ function backAchive(){
     O.style.display = "";
     var P = document.getElementById("formtag");
     P.style.display = "none";
+    document.getElementById("btn_status").style.display = "";
+    
 }
 
 function details(){
@@ -55,4 +60,21 @@ function details(){
     var S = document.getElementById("detail_btn");
     S.style.display = "none";
 
+}
+
+function status(){
+    document.getElementById("request").style.display = "none";
+    document.getElementById("achievement").style.display = "none";
+    document.getElementById("btn_status").style.display = "none";
+    document.getElementById("status_back_btn").style.display = "";
+    document.getElementById("status").style.display = "";
+
+}
+
+function status_back(){
+    document.getElementById("request").style.display = "";
+    document.getElementById("achievement").style.display = "";
+    document.getElementById("btn_status").style.display = "";
+    document.getElementById("status_back_btn").style.display = "none";
+    document.getElementById("status").style.display = "none";
 }
