@@ -249,7 +249,6 @@ tr:hover{
             $sql = "Select * from waste_types";
             $result = mysqli_query($conn, $sql);
             while ($row = mysqli_fetch_assoc($result)) {
-                echo $row["wid"];
                 echo '<option value="' . $row["waste_id"].'">' . $row["waste_type"] . '</option>';
             }
           ?>
@@ -290,7 +289,7 @@ tr:hover{
         
         
         $sql1 = "select w.weight, p.qty from pickup as p join waste_types as w on w.waste_id = p.wid where p.email = '$email' and p.recycle_decompose = 1";
-        $result1 = mysqli_query($conn, $sql);
+        $result1 = mysqli_query($conn, $sql1);
         if($result1 == false)
         {
           echo '<script>
