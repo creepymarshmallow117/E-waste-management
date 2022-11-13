@@ -3,7 +3,7 @@
 
 $servername = "localhost";
 $dbusername = "root";
-$dbpassword = "root";
+$dbpassword = "";
 $dbname = "ewaste_2";
 
 $conn = new mysqli($servername, $dbusername, $dbpassword, $dbname);

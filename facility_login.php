@@ -7,7 +7,7 @@ $email = $_POST["email"];
 $password = $_POST["password"];
 
 
-$sql = "select * from facility";
+$sql = "select * from facility_center";
 $result = mysqli_query($conn, $sql);
 while ($row = mysqli_fetch_assoc($result)) {
     if ($row['email'] == $email && $row['password'] == $password) {
@@ -17,7 +17,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     alert('Login successful!');
     
  </script>";
-        header("refresh:0.2;url=facility_dashboard.php");
+        header("refresh:0.2;url=facility_dashboard.php?");
         break;
     }else{
         $_SESSION["loggedIn"] = false;

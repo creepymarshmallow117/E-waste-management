@@ -1,8 +1,8 @@
 <?php
-include '../sqlconn.php';
 session_start();
 if (!isset($_SESSION["loggedIn"]) || !$_SESSION["loggedIn"]) {
     header("Location: facility_login.html");
+    
 }
 ?>
 <!DOCTYPE html>
@@ -12,6 +12,7 @@ if (!isset($_SESSION["loggedIn"]) || !$_SESSION["loggedIn"]) {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- JavaScript Bundle with Popper -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" ></script>
 <title>Document</title>
@@ -108,45 +109,65 @@ button:hover{
 	width: 300px;
 	margin-top: 30px;
 }
+.logout-btn{
+	margin-top: 70px;
+    margin-left: 70%;
+	margin-bottom: 30px;
+	width: 150px;
+	border-radius: 10px;
+	border: 0px solid;
+	background-color: #17bd4e;
+	color: #FFFFFF;
+	font-size: 12px;
+	font-weight: bold;
+	padding: 12px 45px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	height: 50px;
+}
+.logout-btn:hover{
+	color: green;
+  border: 1px solid #17bd4e;
+	background-color: white;
+}
 </style>
 <body>
-
+<button class="logout-btn" onclick="window.location.href='../admin_logout.php'">Logout</button>
 <div class="container" id="container">
 
 <h1 style="margin-top:30px ;">Kothrud Pickup Requests</h1>
 
-
 <?php
-$sql = "select p.email, p.id, u.name, w.waste_type, p.qty from pickup as p join user as u on u.email = p.email join waste_types as w on w.waste_id = p.wid where u.address = 'Kothrud' and p.is_collected = 0";
+include '../sqlconn.php';
+$locationQuery = "SELECT facility_id FROM facility_center WHERE email = '".$_SESSION['email']."' ";
+$querExec = mysqli_query($conn, $locationQuery);
+$loc = mysqli_fetch_assoc($querExec);
+$sql = "SELECT * FROM selects WHERE facility_id = ".$loc['facility_id']."";
 $result = mysqli_query($conn, $sql);
-
 if(mysqli_fetch_assoc($result) == false)
 {
     echo '<h3 style="margin-top:50px; "> Nothing to Display</h3>';
 }
 else{
-
-
-
-?>
+    ?>
 
 <table class="table table-bordered table-hover" style="margin-top: 50px;">
             <thead>
                 <tr>
-                    <th scope="col">Customer Name</th>
                     <th scope="col">Waste Name</th>
                     <th scope="col">Quantity</th>
-                    <th scope="col">Collect</th>
+                    <th scope="col">Recycle</th>
+                    <th scope="col">Decompose</th>
                 </tr>
             </thead>
             <tbody>
             <?php
             
-              $sql = "select p.email, p.id, u.name, w.waste_type, p.qty from pickup as p join user as u on u.email = p.email join waste_types as w on w.waste_id = p.wid where u.address = 'Kothrud' and p.is_collected = 0";
-              $result = mysqli_query($conn, $sql);
+			$sql = "SELECT s.qty, w.name, w.weight, s.select_id FROM selects AS s JOIN waste as w ON w.waste_id = s.waste_id WHERE s.drive_id != 0 AND s.select_id NOT IN (SELECT select_id FROM recycle_decompose)";
+			$result = mysqli_query($conn, $sql);
               while ($row = mysqli_fetch_assoc($result)) {
                   
-                  echo '<tr><td>' . $row["name"] . '</td><td>' . $row["waste_type"] . '</td><td>' . $row['qty'] .'</td><td><a class="btn btn-success" href="kothrud_pickup_collect.php?email=' . $row["email"] .'&id='.$row["id"].'" role="button">Collect</a></td>';
+                  echo '<tr><<td>' . $row["name"] . '</td><td>' . $row['qty'] .'</td><td>'.($row['qty'] * $row['weight']).'</td><td><a class="btn btn-success" href="put_recycle.php?id='.$row["select_id"].'" role="button">Recycle</a></td></td><td><a class="btn btn-success" href="put_decompose.php?id='.$row["select_id"].'" role="button">Decompose</a></td>';
               }
 
               ?>
@@ -154,11 +175,10 @@ else{
         </table>
 
         <?php
+        }
+        ?>
 
-            }
-            ?>
-
-        <a class="btn btn-success btn-lg" href="kothrud_pickup_req_data.php" role="button" style="margin-top: 50px;">Back</a>
+        <a class="btn btn-success btn-lg" href="../facility_dashboard.php" role="button" style="margin-top: 50px; margin-bottom:10px;">Back</a>
 
 </div>
     

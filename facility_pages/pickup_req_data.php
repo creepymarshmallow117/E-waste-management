@@ -228,7 +228,10 @@ button:hover{
 
 
 <?php
-$sql = "select w.weight as weight, p.email, p.id, u.name, w.waste_type, p.qty as qty from pickup as p join user as u on u.email = p.email join waste_types as w on w.waste_id = p.wid where u.address = 'Kothrud' and p.is_collected = 0";
+$locationQuery = "SELECT facility_id FROM facility_center WHERE email = '".$_SESSION['email']."' ";
+$querExec = mysqli_query($conn, $locationQuery);
+$loc = mysqli_fetch_assoc($querExec);
+$sql = "SELECT s.qty, w.name, w.weight FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id WHERE facility_id = ".$loc['facility_id']."";
 $result = mysqli_query($conn, $sql);
 
 if(mysqli_fetch_assoc($result) == false)
@@ -268,7 +271,7 @@ else{
 
 
 
-          <a class="btn btn-success btn-lg" href="kothrud_pickup_req.php" role="button" style="margin-top: 50px;">Details</a><br>
+          <a class="btn btn-success btn-lg" href="pickup_req.php" role="button" style="margin-top: 50px;">Details</a><br>
 
           <a class="btn btn-success btn-lg" href="kothrud_pickup_collect_all.php" role="button" style="margin-top: 30px;">Collect all</a><br>
         <?php
@@ -278,7 +281,7 @@ else{
 
 
         
-        <a class="btn btn-success btn-lg" href="kothrud.php" role="button" style="margin-top: 30px; margin-bottom:10px;">Back</a>
+        <a class="btn btn-success btn-lg" href="../facility_dashboard.php" role="button" style="margin-top: 30px; margin-bottom:10px;">Back</a>
 
 </div>
     

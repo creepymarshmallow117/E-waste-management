@@ -114,18 +114,9 @@ h1 {
 <button class="logout-btn" onclick="window.location.href='logout.php'">Logout</button>
 <div class="container" id="container">
 
-<div class="dropdown">
-  <button class="btn btn-lg btn-success dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="margin-top: 30px;">
-    Select Area
-  </button>
-  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-    <a class="dropdown-item" href="kothrud/kothrud.php">Kothrud</a>
-    <a class="dropdown-item" href="#">Karve Nagar</a>
-    <a class="dropdown-item" href="#">Baner</a>
-  </div>
-</div>
+<a class="btn btn-success btn-lg" href="facility_pages/pickup_req_data.php" role="button" style="margin-top: 50px;">See Request Status</a><br>
 
-
+<a class="btn btn-success btn-lg" href="facility_pages/sort.php" role="button" style="margin-top: 50px;">Sort Waste</a>
 
 </div>
     
