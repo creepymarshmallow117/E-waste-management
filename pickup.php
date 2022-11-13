@@ -11,6 +11,9 @@ if (!isset($_SESSION["loggedIn"]) || !$_SESSION["loggedIn"]) {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/js/standalone/selectize.min.js" integrity="sha256-+C0A5Ilqmu4QcSPxrlGpaZxJ04VjsRjKu+G82kl5UJk=" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.bootstrap3.min.css" integrity="sha256-ze/OEYGcFbPRmvCnrSeKbRTtjG4vGLHXgOqsyLFTRjg=" crossorigin="anonymous" />
     <title>Document</title>
     
     <style>
@@ -85,6 +88,7 @@ button:hover{
     left: 0;
 	width: 100%;
 	z-index: 2;
+  align-items: center;
 }
 input {
 	background-color: white;
@@ -92,7 +96,8 @@ input {
 	border-radius: 5px;
 	padding: 12px 15px;
 	margin: 8px 0;
-	width: 100%;
+  width: 50%;
+  height: 30px;
 }
 select {
 	position: relative;
@@ -100,8 +105,7 @@ select {
   background-color: transparent;
   padding: 0 1em 0 0;
   margin: 0;
-  width: 100%;
-  height: 40px;
+  width: 50%;
   /* font-family: inherit;
   font-size: inherit; */
   cursor: inherit;
@@ -113,10 +117,10 @@ select {
 
 }
 .selectWrapper{
-  
+  width: 50%;
+  height: 30px;
   border-radius:6px;
   display:inline-block;
-  overflow:hidden;
   background:white;
   /* border:0px solid #38e772; */
 }
@@ -228,231 +232,28 @@ tr:hover{
     
     include 'sqlconn.php';
     $email = $_SESSION["email"];
-    $sql = "select * from user where email='$email'";
+    $custid = $_SESSION["id"];
+    $sql = "select cust_name from customer where cust_id=$custid";
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
-    echo $row['name'];
+    echo $row['cust_name'];
     ?></h1>
 
 
 
 
-    <button id="request" style="margin-top:50px;" onclick="formDisplay()">Request Pickup</button>
-    <div id="formtag" style="display: none;">
-    <form class="form-container" action="pickup_process.php" method="POST">
-    <input type="text" value=<?php echo $email ?> name="useremail" readonly hidden>
+    <button id="request" style="margin-top:50px;" onclick="window.location.href='customer/formDisplay.php'">Request for Pickup</button>
+
     
-        <label for="Wname" style="margin-bottom:10px;">Select type</label>
-        <div class="selectWrapper">
-        <select name="wid" id="wid">
-          <?php
-            $sql = "Select * from waste_types";
-            $result = mysqli_query($conn, $sql);
-            while ($row = mysqli_fetch_assoc($result)) {
-                echo '<option value="' . $row["waste_id"].'">' . $row["waste_type"] . '</option>';
-            }
-          ?>
-        </select>
-        </div><br>
-        <label for="qty">Select Quantity</label>
-        <input type="number" name="qty" id="qty" placeholder="0" required><br>
-        <button type="submit">Submit</button><br>
-    </form>
-    <button class="backBtn" onclick="closeReq()">Back</button>
-    </div>
 
 
-    <div id="achive" style="display: none;"> 
-        <h3 style="margin-top: 50px;">Your Contribution towards Environment</h3>  
-        <?php
-        $sql = "select w.weight, p.qty from pickup as p join waste_types as w on w.waste_id = p.wid where p.email = '$email' and p.recycle_decompose != 0";
-        $result = mysqli_query($conn, $sql);
-        
-        if($result == false)
-        {
-          echo '<script>
-          if ( document.getElementById("achievement") )
-            document.getElementById("achievement").style.display="none";
-             </script>';
-        }
-        else{
-          echo '<script>
-          if ( document.getElementById("achievement") )
-              document.getElementById("achievement").style.display="";
-           </script>';
-          $total = 0;
-        while ($row = mysqli_fetch_assoc($result)) {
-            
-            $total = $total + ($row['weight']*$row['qty']);
-        }
-        }
-        
-        
-        $sql1 = "select w.weight, p.qty from pickup as p join waste_types as w on w.waste_id = p.wid where p.email = '$email' and p.recycle_decompose = 1";
-        $result1 = mysqli_query($conn, $sql1);
-        if($result1 == false)
-        {
-          echo '<script>
-           </script>';
-        }
-        else{
-          echo '<script>
-          
-           </script>';
-          $recycle = 0;
-          while ($row = mysqli_fetch_assoc($result1)) {
-              
-              $recycle = $recycle + ($row['weight']*$row['qty']);
-  
-          }
-          $recy =round(($recycle / $total)* 100);
-          $styleper = (((360/100) * $recy)/2)."deg";
-          echo "<script>
-          document.documentElement.style.setProperty('--recy', '$styleper'); 
-                </script>";
-        }
-        
-
-        
-
-              $sql2 = "select w.weight, p.qty from pickup as p join waste_types as w on w.waste_id = p.wid where p.email = '$email' and p.recycle_decompose = 2";
-              $result2 = mysqli_query($conn, $sql2);
-              if($result2 == false)
-              {
-                echo '<script>
-                
-                 </script>';
-              }
-              else{
-                echo '<script>
-                if ( document.getElementById("achievement") )
-            document.getElementById("achievement").style.display="";
-                </script>';
-                $decompose = 0;
-              while ($row = mysqli_fetch_assoc($result2)) {
-                
-                  $decompose = $decompose + ($row['weight']*$row['qty']);
-      
-              }
-              $deco =round(($decompose / $total)* 100);
-              $styleperdeco = (((360/100) * $deco)/2)."deg";
-              echo "<script>
-              document.documentElement.style.setProperty('--deco', '$styleperdeco'); 
-                    </script>";
-              }
-
-        ?>
-        <div id="col_sep">
-          <div class="recycle_round">
-            <h3 style="margin-top: 50px; margin-left: -320px;">Recycled</h3>
-            <div class="circle-wrap">
-              <div class="circle">
-                <div class="mask half">
-                  <div class="fill"></div>
-                </div>
-                <div class="mask full">
-                  <div class="fill"></div>
-                </div>
-                <div class="inside-circle"> <?php if($result1 == true) 
-                                                      echo $recy;?>% </div>
-              </div>
-            </div>
-          </div>
-          <div class="decompose_round">
-          <h3 style="margin-top: -205px; margin-left: 320px;">Decomposed</h3>
-            <div class="circle-wrap" style="margin-left: 430px;">
-              <div class="circled">
-                <div class="maskd half">
-                  <div class="filld"></div>
-                </div>
-                <div class="maskd fulld">
-                  <div class="filld"></div>
-                </div>
-                <div class="inside-circle"> <?php if($result2 == true)
-                                                      echo $deco;?>% </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div id="detail" style="display: none;">
-          <div class="recycle_details">
-            <br><br>
-            <div>
-        <table class="table table-bordered table-hover">
-            <thead>
-                <tr>
-                    <th scope="col">Waste Name</th>
-                    <th scope="col">Quantity</th>
-                    <th scope="col">Recycle / Decompose</th>
-                </tr>
-            </thead>
-            <tbody>
-            <?php
-              $sql4 = "select w.waste_type, p.qty, p.recycle_decompose from pickup as p join waste_types as w on w.waste_id = p.wid where p.email = '$email' and p.recycle_decompose = 1 or p.recycle_decompose = 2;";
-              $result4 = mysqli_query($conn, $sql4);
-              while ($row2 = mysqli_fetch_assoc($result4)) {
-                  if($row2["recycle_decompose"]==1){
-                    $set = "Recycle";
-                  }
-                  else if($row2["recycle_decompose"]==2){
-                    $set = "Decompose";
-                  }
-                  echo '<tr><td>' . $row2["waste_type"] . '</td><td>' . $row2["qty"] . '</td><td>' . $set .'</td>';
-              }
-
-              ?>
-            </tbody>
-        </table>
-    </div>
-            
-          </div>
-        </div>
-        <button id="detail_btn" style="margin-top: 30px;" onclick="details()">Details</button><br>
-        <button style="margin-top: 20px;" onclick="backAchive()">Back</button>
-
-
-    </div>
-    <div id="status" style="display: none;">
-    <div>
-      <h3 style="margin-top: 30px;">Your Requests</h3>
-        <table class="table table-bordered table-hover" style="margin-top:30px;">
-            <thead>
-                <tr>
-                    <th scope="col">Waste Name</th>
-                    <th scope="col">Quantity</th>
-                    <th scope="col">Modify</th>
-                    <th scope="col">Delete</th>
-                </tr>
-            </thead>
-            <tbody>
-            <?php
-                $sql5 = "select p.id, w.waste_type, p.qty from pickup as p join waste_types as w on w.waste_id = p.wid where is_collected=0 and email='$email';";
-                $result5 = mysqli_query($conn, $sql5);
-                while ($row3 = mysqli_fetch_assoc($result5)) {
-                  echo '<tr><td>' . $row3["waste_type"] . '</td><td>' . $row3["qty"] . '</td><td><button class="btn btn-secondary"><a style="text-decoration:none;" href="update_pickup.php?updateid='.$row3["id"]. '" class="text-light">Edit</a></button></td><td><button class="btn btn-danger"><a style="text-decoration:none;" href="remove_pickup.php?deleteid='.$row3["id"]. '" class="text-light">Delete</a></button></td>';
-                }
-              ?>
-            </tbody>
-        </table>
-    </div>
-              
-
-              <button id="status_back_btn" onclick="status_back()">Back</button>
-    </div>
+    
+    
     <br>
-    <button id="btn_status" style="margin-top:50px;" onclick="status()">Pickup Request</button><br>
-    <?php
-      $sql6 = "select * from pickup where is_collected=0 and email='$email'";
-      $result6 = mysqli_query($conn, $sql6);
-      if(mysqli_fetch_assoc($result6) == false){
-        echo '<script>document.getElementById("btn_status").style.display="none";</script>';
-      }
-      else{
-        echo '<script>document.getElementById("btn_status").style.display="";</script>';
-      }
-    ?>
+    <button id="btn_status" style="margin-top:50px;" onclick="window.location.href='customer/pickup_status.php'">Show Your Requests</button><br>
+    
 
-    <button id="achievement" style="margin-top:50px;" onclick="achive()">Achievements</button>
+    <button id="achievement" style="margin-top:50px;" onclick="window.location.href='customer/achievement.php'">Your Achievements</button>
     </div>
 
     

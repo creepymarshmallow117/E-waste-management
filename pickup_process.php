@@ -6,23 +6,15 @@ if (!isset($_SESSION["loggedIn"]) || !$_SESSION["loggedIn"]) {
 
 
 include 'sqlconn.php';
-$wid = $_POST["wid"];
+$wid = $_POST["select_state"];
 $qty = $_POST["qty"];
-$email = $_POST["useremail"];
+$custid = $_SESSION["id"];
 
 
-$sql1 = "select * from user";
+$sql1 = "select * from customer";
 $result = mysqli_query($conn, $sql1);
-while ($row = mysqli_fetch_assoc($result)) {
-    if ($row['email'] == $email) {
-        $name = $row['name'];
-        $address = $row['address'];
-        $phone = $row['phone'];
-        break;
-    }
-}
 
-$sql = "INSERT INTO pickup(email, wid, qty) VALUES ('$email','$wid', '$qty')";
+$sql = "INSERT INTO selects(cust_id, waste_id, qty, req_date) VALUES ($custid,$wid,$qty, now());";
 $run = mysqli_query($conn, $sql);
 if ($run == true) {
     echo "<script type='text/javascript'>

@@ -130,10 +130,10 @@ select {
         <select name="wid" id="wid">
           <?php
           include 'sqlconn.php';
-            $sql = "Select * from waste_types";
+            $sql = "Select waste_id, name from waste";
             $result = mysqli_query($conn, $sql);
             while ($row = mysqli_fetch_assoc($result)) {
-                echo '<option value="'.$row["waste_id"].'">'.$row["waste_type"].'</option>';
+                echo '<option value="'.$row["waste_id"].'">'.$row["name"].'</option>';
             }
           ?>
         </select>
