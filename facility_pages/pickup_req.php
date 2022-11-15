@@ -117,10 +117,10 @@ button:hover{
 
 
 <?php
-$locationQuery = "SELECT facility_id FROM facility_center WHERE email = '".$_SESSION['email']."' ";
+$locationQuery = "SELECT location FROM facility_center WHERE email = '".$_SESSION['email']."' ";
 $querExec = mysqli_query($conn, $locationQuery);
 $loc = mysqli_fetch_assoc($querExec);
-$sql = "SELECT s.qty, w.name, w.weight FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id WHERE facility_id = ".$loc['facility_id']."";
+$sql = "SELECT s.qty, w.name, w.weight, s.cust_id, s.select_id FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id JOIN customer as c ON c.cust_id = s.cust_id WHERE c.address = '".$loc['location']."' ";
 $result = mysqli_query($conn, $sql);
 
 if(mysqli_fetch_assoc($result) == false)
@@ -139,25 +139,18 @@ else{
                     <th scope="col">Waste Name</th>
                     <th scope="col">Quantity</th>
 					<th scope="col">Weight</th>
-                    <th scope="col">Collect</th>
                 </tr>
             </thead>
             <tbody>
             <?php
             
-			$locationQuery = "SELECT facility_id FROM facility_center WHERE email = '".$_SESSION['email']."' ";
+			$locationQuery = "SELECT location FROM facility_center WHERE email = '".$_SESSION['email']."' ";
 			$querExec = mysqli_query($conn, $locationQuery);
 			$loc = mysqli_fetch_assoc($querExec);
-			$sql = "SELECT s.qty, w.name, w.weight, s.cust_id, s.select_id FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id WHERE facility_id = ".$loc['facility_id']." AND drive_id = 0";
+			$sql = "SELECT s.qty, w.name, w.weight, s.cust_id, s.select_id FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id JOIN customer as c ON c.cust_id = s.cust_id WHERE c.address = '".$loc['location']."' ";
 			$result = mysqli_query($conn, $sql);
               while ($row = mysqli_fetch_assoc($result)) {
-				$driveQuery = "SELECT drive_id FROM drive WHERE is_collected = 0 AND facility_id = ".$loc['facility_id']."";
-				$driveQueryExec = mysqli_query($conn, $driveQuery);
-				$checkDrive = mysqli_fetch_assoc($driveQueryExec);
-                  echo '<tr><td>' . $row["name"] . '</td><td>' . $row['qty'] .'</td><td>'.($row['weight'] * $row['qty']).'</td>';
-				  if(isset($checkDrive['drive_id'])){
-					echo '<td><a class="btn btn-success" href="pickup_collect.php?cust_id=' . $row["cust_id"] .'&id='.$row["select_id"].'" role="button">Collect</a></td>';
-				  }
+                  echo '<tr><td>' . $row["name"] . '</td><td>' . $row['qty'] .'</td><td>'.($row['weight'] * $row['qty']).'</td></tr>';
               }
 
               ?>
