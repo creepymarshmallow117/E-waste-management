@@ -224,13 +224,14 @@ button:hover{
 <button class="logout-btn" onclick="window.location.href='../logout.php'">Logout</button>
 <div class="container" id="container">
 
-<h1 style="margin-top:30px ;">Kothrud Request Data</h1>
 
 
 <?php
+$total = 0;
 $locationQuery = "SELECT location FROM facility_center WHERE email = '".$_SESSION['email']."' ";
 $querExec = mysqli_query($conn, $locationQuery);
 $loc = mysqli_fetch_assoc($querExec);
+echo "<h1 style='margin-top:30px ;'>".$loc['location']." Pickup Requests</h1>";
 $sql = "SELECT s.qty, w.name, w.weight, s.cust_id, s.select_id FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id JOIN customer as c ON c.cust_id = s.cust_id WHERE c.address = '".$loc['location']."' ";
 $result = mysqli_query($conn, $sql);
 
@@ -242,7 +243,6 @@ if(mysqli_fetch_assoc($result) == false)
 else{
     mysqli_free_result($result);
     $result = mysqli_query($conn, $sql);
-    $total = 0;
     while ($row = mysqli_fetch_assoc($result)) {
         $total = $total + ($row['weight']*$row['qty']);
   
@@ -269,7 +269,11 @@ else{
             </div>
           </div>
 
-
+          <?php
+            if($total >= 100){
+              echo '<a class ="btn btn-success btn-lg" href = "schedule_drive.php" role = "button" style = "margin-top: 50px;">Schedule drive</a><br>';
+            }
+          ?>
 
           <a class="btn btn-success btn-lg" href="pickup_req.php" role="button" style="margin-top: 50px;">Details</a><br>
 

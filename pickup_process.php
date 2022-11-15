@@ -15,8 +15,11 @@ $sql1 = "SELECT address as location FROM customer WHERE email = '".$_SESSION['em
 $result = mysqli_query($conn, $sql1);
 $row = mysqli_fetch_assoc($result);
 
+$sql2 = "SELECT facility_id FROM facility_center WHERE location = '".$row['location']."'";
+$result = mysqli_query($conn, $sql2);
+$row = mysqli_fetch_assoc($result);
 
-$sql = "INSERT INTO selects(cust_id, waste_id, qty, req_date) VALUES ($custid,$wid,$qty, now());";
+$sql = "INSERT INTO selects(cust_id, waste_id, qty, req_date, facility_id) VALUES ($custid,$wid,$qty, now(),'".$row['facility_id']."');";
 $run = mysqli_query($conn, $sql);
 if ($run == true) {
     echo "<script type='text/javascript'>
