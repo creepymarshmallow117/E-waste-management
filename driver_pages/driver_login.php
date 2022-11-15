@@ -141,7 +141,7 @@ button:hover{
 		<br>
         <button type="submit">Login</button>
     </form>
-	<button class="backbtn" onclick="window.location.href = 'index.html'">Back</button>
+	<button class="backbtn" onclick="window.location.href = '../index.html'">Back</button>
     </div>
     </div>
 </body>

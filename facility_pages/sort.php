@@ -154,20 +154,22 @@ else{
 <table class="table table-bordered table-hover" style="margin-top: 50px;">
             <thead>
                 <tr>
-                    <th scope="col">Waste Name</th>
+                    <th scope="col">Customer Name</th>
+                    <th scope="col">Waste</th>
                     <th scope="col">Quantity</th>
                     <th scope="col">Recycle</th>
-                    <th scope="col">Decompose</th>
+					<th scope="col">Decompose</th>
                 </tr>
             </thead>
             <tbody>
             <?php
             
-			$sql = "SELECT s.qty, w.name, w.weight, s.select_id FROM selects AS s JOIN waste as w ON w.waste_id = s.waste_id WHERE s.drive_id != 0 AND s.select_id NOT IN (SELECT select_id FROM recycle_decompose)";
+			$sql = "SELECT s.qty, w.name, w.weight, s.select_id, c.cust_name FROM selects AS s JOIN customer as c on s.cust_id = c.cust_id JOIN waste as w ON w.waste_id = s.waste_id WHERE s.schedule_id != 0 AND s.is_collected = 1 AND s.select_id NOT IN (SELECT select_id FROM recycle_decompose);
+			";
 			$result = mysqli_query($conn, $sql);
               while ($row = mysqli_fetch_assoc($result)) {
                   
-                  echo '<tr><<td>' . $row["name"] . '</td><td>' . $row['qty'] .'</td><td>'.($row['qty'] * $row['weight']).'</td><td><a class="btn btn-success" href="put_recycle.php?id='.$row["select_id"].'" role="button">Recycle</a></td></td><td><a class="btn btn-success" href="put_decompose.php?id='.$row["select_id"].'" role="button">Decompose</a></td>';
+                  echo '<tr><td>' . $row["cust_name"] . '</td><td>' . $row['name'] .'</td><td>'.$row['qty'] .'</td><td><a class="btn btn-success" href="put_recycle.php?id='.$row["select_id"].'" role="button">Recycle</a></td></td><td><a class="btn btn-success" href="put_decompose.php?id='.$row["select_id"].'" role="button">Decompose</a></td>';
               }
 
               ?>

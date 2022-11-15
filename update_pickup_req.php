@@ -13,7 +13,7 @@ $id = $_POST["id"];
 
 
 
-$sql1 = "update selects set waste_id = $wid, qty = $qty where select_id = $id and drive_id=0;";
+$sql1 = "update selects set waste_id = $wid, qty = $qty where select_id = $id and schedule_id=0;";
 $result = mysqli_query($conn, $sql1);
 if ($result == true) {
     echo "<script type='text/javascript'>

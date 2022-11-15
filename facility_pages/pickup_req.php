@@ -135,6 +135,7 @@ else{
 <table class="table table-bordered table-hover" style="margin-top: 50px;">
             <thead>
                 <tr>
+				<th scope="col">Customer Name</th>
                     <th scope="col">Waste Name</th>
                     <th scope="col">Quantity</th>
 					<th scope="col">Weight</th>
@@ -146,10 +147,10 @@ else{
 			$locationQuery = "SELECT location FROM facility_center WHERE email = '".$_SESSION['email']."' ";
 			$querExec = mysqli_query($conn, $locationQuery);
 			$loc = mysqli_fetch_assoc($querExec);
-			$sql = "SELECT s.qty, w.name, w.weight, s.cust_id, s.select_id FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id JOIN customer as c ON c.cust_id = s.cust_id WHERE c.address = '".$loc['location']."' ";
+			$sql = "SELECT s.qty, w.name, w.weight, s.cust_id, s.select_id, c.cust_name FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id JOIN customer as c ON c.cust_id = s.cust_id WHERE c.address = '".$loc['location']."' and s.schedule_id = 0";
 			$result = mysqli_query($conn, $sql);
               while ($row = mysqli_fetch_assoc($result)) {
-                  echo '<tr><td>' . $row["name"] . '</td><td>' . $row['qty'] .'</td><td>'.($row['weight'] * $row['qty']).'</td></tr>';
+                  echo '<tr><td>' . $row["cust_name"] . '</td><td>' . $row["name"] . '</td><td>' . $row['qty'] .'</td><td>'.($row['weight'] * $row['qty']).'</td></td></tr>';
               }
 
               ?>

@@ -13,11 +13,19 @@ $idQuery = "SELECT facility_id FROM facility_center WHERE email = '".$_SESSION['
 if(isset($_POST['select_driver'])){
     $scheduleQuery = "INSERT INTO schedule(drive_id, facility_id, schedule_date, start_time, finish_time) VALUES(".$_POST['select_driver'].",".$id['facility_id'].",'".$_POST['schedule_date']."','".$_POST['start_time']."','".$_POST['finish_time']."')";
     $run =  mysqli_query($conn, $scheduleQuery);
+	
     if ($run == true) {
         echo "<script type='text/javascript'>
         alert('Drive Scheduled successfully!');
         
      </script>";
+	 $sqlupdate = "Update drive set is_free = 1 where drive_id = ".$_POST['select_driver']."";
+	$run1 = mysqli_query($conn, $sqlupdate);
+	$sqlselect = "select schedule_id from schedule order by schedule_id desc limit 1";
+	$run2 = mysqli_query($conn, $sqlselect);
+	$row3 = mysqli_fetch_assoc($run2);
+	$sqlupdateselects = "Update selects SET schedule_id = ".$row3['schedule_id']." WHERE facility_id = ".$id['facility_id']." and is_collected=0";
+	$run3 = mysqli_query($conn, $sqlupdateselects);
     } else {
         echo '<script> alert("Error while inserting") </script>';
     
@@ -138,7 +146,7 @@ h1 {
 <select id="select_driver" name="select_driver" placeholder="Pick a driver">
         <option value="">Select a Driver...</option>
   <?php
-            $sql = "SELECT drive_id FROM drive WHERE facility_id = ".$id['facility_id']." AND drive_id NOT IN (SELECT drive_id FROM schedule)";
+            $sql = "SELECT drive_id FROM drive WHERE facility_id = ".$id['facility_id']." AND is_free=0";
             $result = mysqli_query($conn, $sql);
             while ($row = mysqli_fetch_assoc($result)) {
                 echo '<option value="' .$row["drive_id"].'">' .$row["drive_id"]. '</option>';

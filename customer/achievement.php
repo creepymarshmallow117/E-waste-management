@@ -30,7 +30,7 @@ include '../sqlconn.php';
 <div id="achive"> 
         <h3 style="margin-top: 50px;">Your Contribution towards Environment</h3>  
         <?php
-        $sql = "select w.weight as weight, s.qty as qty, c.cust_name from waste as w join selects as s on w.waste_id = s.waste_id join drive as d on s.drive_id = d.drive_id join customer as c on c.cust_id = s.cust_id where d.is_collected = 1 and c.cust_id = $custid; ";
+        $sql = "select w.weight as weight, s.qty as qty, c.cust_name from waste as w join selects as s on w.waste_id = s.waste_id join customer as c on c.cust_id = s.cust_id where s.schedule_id != 0 and c.cust_id = $custid; ";
         $result = mysqli_query($conn, $sql);
         
         if($result == false)
@@ -46,7 +46,7 @@ include '../sqlconn.php';
         }
         
         
-        $sql1 = "select w.weight as weight, s.qty as qty from waste as w join selects as s on w.waste_id = s.waste_id join drive as d on s.drive_id = d.drive_id join customer as c on c.cust_id = s.cust_id join recycle_decompose as rd on rd.select_id=s.select_id where d.is_collected = 1 and rd.recycle_decompose=1 and c.cust_id= $custid";
+        $sql1 = "select w.weight as weight, s.qty as qty from waste as w join selects as s on w.waste_id = s.waste_id join customer as c on c.cust_id = s.cust_id join recycle_decompose as rd on rd.select_id=s.select_id where s.schedule_id != 0 and rd.recycle_decompose=1 and c.cust_id= $custid";
         $result1 = mysqli_query($conn, $sql1);
         if(mysqli_fetch_assoc($result1) == true)
         {
@@ -81,14 +81,22 @@ include '../sqlconn.php';
                   <div class="fill"></div>
                 </div>
                 <div class="inside-circle"> <?php if($result1 == true) 
-                                                      echo $recy , '%';} else echo 'Nothing to display';?> </div>
+                                                      echo $recy , '%'; ?> </div>
         
               </div>
             </div>
             
           </div>
-          
+          <?php
+        }
+          else {
+            echo 'Nothing to display';
+          }
+        ?>
         </div>
+       
+
+
         <button id="detail_btn" style="margin-top: 30px;" onclick="window.location.href='achievement_details.php'">Details</button><br>
         <button style="margin-top: 20px; margin-bottom:20px;" onclick="window.location.href='../pickup.php'">Back</button>
 

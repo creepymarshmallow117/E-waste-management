@@ -42,7 +42,7 @@ include '../sqlconn.php';
             </thead>
             <tbody>
             <?php
-                $sql5 = "select s.select_id as select_id, w.name as name, s.qty as qty from selects as s join waste as w on w.waste_id = s.waste_id join customer as c on c.cust_id = s.cust_id where s.drive_id=0 and c.cust_id = $custid;";
+                $sql5 = "select s.select_id as select_id, w.name as name, s.qty as qty from selects as s join waste as w on w.waste_id = s.waste_id join customer as c on c.cust_id = s.cust_id where s.schedule_id=0 and c.cust_id = $custid;";
                 $result5 = mysqli_query($conn, $sql5);
                 while ($row3 = mysqli_fetch_assoc($result5)) {
                   echo '<tr><td>' . $row3["name"] . '</td><td>' . $row3["qty"] . '</td><td><button class="btn btn-secondary"><a style="text-decoration:none;" href="../update_pickup.php?updateid='.$row3["select_id"]. '" class="text-light">Edit</a></button></td><td><button class="btn btn-danger"><a style="text-decoration:none;" href="../remove_pickup.php?deleteid='.$row3["select_id"]. '" class="text-light">Delete</a></button></td>';

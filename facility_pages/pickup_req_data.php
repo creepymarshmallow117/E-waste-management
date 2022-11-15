@@ -83,27 +83,6 @@ h1 {
 	margin: 0;
 }
 
-/* button {
-	margin-left: 150px;
-	width: 50%;
-	border-radius: 10px;
-	border: 0px solid;
-	background-color: #17bd4e;
-	color: #FFFFFF;
-	font-size: 12px;
-	font-weight: bold;
-	padding: 12px 45px;
-	letter-spacing: 1px;
-	text-transform: uppercase;
-	transition: transform 80ms ease-in;
-	height: 50px;
-}
-button:hover{
-	color: green;
-  border: 1px solid #17bd4e;
-	background-color: white;
-} */
-
 .backbtn{
 	margin-left: 0px;
 	width: 300px;
@@ -232,7 +211,7 @@ $locationQuery = "SELECT location FROM facility_center WHERE email = '".$_SESSIO
 $querExec = mysqli_query($conn, $locationQuery);
 $loc = mysqli_fetch_assoc($querExec);
 echo "<h1 style='margin-top:30px ;'>".$loc['location']." Pickup Requests</h1>";
-$sql = "SELECT s.qty, w.name, w.weight, s.cust_id, s.select_id FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id JOIN customer as c ON c.cust_id = s.cust_id WHERE c.address = '".$loc['location']."' ";
+$sql = "SELECT s.qty, w.name, w.weight, s.cust_id, s.select_id FROM selects as s JOIN waste as w ON w.waste_id = s.waste_id JOIN customer as c ON c.cust_id = s.cust_id WHERE c.address = '".$loc['location']."' and s.schedule_id =0";
 $result = mysqli_query($conn, $sql);
 
 if(mysqli_fetch_assoc($result) == false)
@@ -269,15 +248,13 @@ else{
             </div>
           </div>
 
-          <?php
-            if($total >= 100){
-              echo '<a class ="btn btn-success btn-lg" href = "schedule_drive.php" role = "button" style = "margin-top: 50px;">Schedule drive</a><br>';
-            }
-          ?>
+      
+         
 
-          <a class="btn btn-success btn-lg" href="pickup_req.php" role="button" style="margin-top: 50px;">Details</a><br>
+          <a class="btn btn-success btn-lg" href="pickup_req.php" role="button" style="margin-top: 30px;">Details</a><br>
 
-          <a class="btn btn-success btn-lg" href="kothrud_pickup_collect_all.php" role="button" style="margin-top: 30px;">Collect all</a><br>
+          <a class ="btn btn-success btn-lg" href = "schedule_drive.php" role = "button" style = "margin-top: 30px;">Schedule drive</a><br>
+
         <?php
 
             }
