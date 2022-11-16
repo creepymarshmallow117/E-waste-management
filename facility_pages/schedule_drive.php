@@ -24,7 +24,7 @@ if(isset($_POST['select_driver'])){
 	$sqlselect = "select schedule_id from schedule order by schedule_id desc limit 1";
 	$run2 = mysqli_query($conn, $sqlselect);
 	$row3 = mysqli_fetch_assoc($run2);
-	$sqlupdateselects = "Update selects SET schedule_id = ".$row3['schedule_id']." WHERE facility_id = ".$id['facility_id']." and is_collected=0";
+	$sqlupdateselects = "Update selects SET schedule_id = ".$row3['schedule_id']." WHERE facility_id = ".$id['facility_id']." and is_collected=0 and schedule_id = 0";
 	$run3 = mysqli_query($conn, $sqlupdateselects);
     } else {
         echo '<script> alert("Error while inserting") </script>';
