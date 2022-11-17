@@ -17,7 +17,7 @@
                 $_SESSION["email"] = $email;
                 echo "<script type='text/javascript'>
                     alert('Login successful!');
-                    window.location = 'driver_dashboard.php';
+                    window.location = 'driver_home.php';
                     </script>";
                 break;
             }
@@ -133,7 +133,7 @@ button:hover{
 </head>
 <body>
     <div class="container" id="container">
-		<h1 style="margin-top: 30px;">Facility Login</h1><br><br><br><br>
+		<h1 style="margin-top: 30px;">Driver Login</h1><br><br><br><br>
     <div class="form-container sign-in-container">
     <form action="driver_login.php" method="post">
         <input type="text" name="email" placeholder="Email"><br>

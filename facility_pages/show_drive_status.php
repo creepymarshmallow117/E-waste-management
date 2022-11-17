@@ -131,15 +131,16 @@ h1 {
                     <th scope="col">Schedule_date</th>
                     <th scope="col">Start Time</th>
                     <th scope="col">Finish Time</th>
+					<th scope="col">Edit</th>
                 </tr>
             </thead>
             <tbody>
             <?php
-              $sql4 = "SELECT d.drive_id, s.schedule_date, s.start_time, s.finish_time  FROM drive as d join schedule as s on d.drive_id = s.drive_id where d.facility_id=".$id['facility_id']." and d.is_free=1 and s.is_completed=0;";
+              $sql4 = "SELECT d.drive_id, s.schedule_date, s.start_time, s.finish_time,s.schedule_id  FROM drive as d join schedule as s on d.drive_id = s.drive_id where d.facility_id=".$id['facility_id']." and d.is_free=1 and s.is_completed=0;";
               $result4 = mysqli_query($conn, $sql4);
               while ($row2 = mysqli_fetch_assoc($result4)) {
                   
-                  echo '<tr><td>' . $row2["drive_id"] . '</td><td>' . $row2["schedule_date"] . '</td><td>'. $row2["start_time"] .'</td><td>'. $row2["finish_time"] .'</td>';
+                  echo '<tr><td>' . $row2["drive_id"] . '</td><td>' . $row2["schedule_date"] . '</td><td>'. $row2["start_time"] .'</td><td>'. $row2["finish_time"] .'</td><td><button class="btn btn-danger"><a style="text-decoration:none;" href="edit.php?id='. $row2["schedule_id"] .'" class="text-light">Edit</a></button></td>';
               }
 
               ?>

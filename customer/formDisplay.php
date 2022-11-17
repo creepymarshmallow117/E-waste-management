@@ -186,7 +186,7 @@ select {
         <input type="number" name="qty" id="qty" placeholder="0" required style="height: 40px;"><br>
 
 
-        <label for="addmore">Waste Not in list</label>
+    
         
 
 

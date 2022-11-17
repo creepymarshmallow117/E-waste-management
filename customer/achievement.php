@@ -30,7 +30,7 @@ include '../sqlconn.php';
 <div id="achive"> 
         <h3 style="margin-top: 50px;">Your Contribution towards Environment</h3>  
         <?php
-        $sql = "select w.weight as weight, s.qty as qty, c.cust_name from waste as w join selects as s on w.waste_id = s.waste_id join customer as c on c.cust_id = s.cust_id where s.schedule_id != 0 and c.cust_id = $custid; ";
+        $sql = "select w.weight as weight, s.qty as qty, c.cust_name from waste as w join selects as s on w.waste_id = s.waste_id join customer as c on c.cust_id = s.cust_id where s.schedule_id != 0 and c.cust_id = $custid and s.is_collected= 1; ";
         $result = mysqli_query($conn, $sql);
         
         if($result == false)

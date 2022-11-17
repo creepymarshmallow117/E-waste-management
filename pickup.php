@@ -220,6 +220,10 @@ tr:hover{
   background: white;
   border: 1px solid #17bd4e;
 }
+#btn_status[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
     </style>
      <script src="pickup.js"></script>
@@ -250,9 +254,24 @@ tr:hover{
     
     
     <br>
-    <button id="btn_status" style="margin-top:50px;" onclick="window.location.href='customer/pickup_status.php'">Show Your Requests</button><br>
-    
-
+    <button id="btn_status" style="margin-top:50px;" onclick="window.location.href='customer/pickup_status.php'" disabled>See Your Requests</button><br>
+    <?php
+      $sql5 = "select s.select_id as select_id, w.name as name, s.qty as qty from selects as s join waste as w on w.waste_id = s.waste_id join customer as c on c.cust_id = s.cust_id where s.schedule_id=0 and c.cust_id = $custid;";
+      $result5 = mysqli_query($conn, $sql5);
+      if(mysqli_fetch_assoc($result5)==true)
+      {
+        echo '<script>
+        document.getElementById("btn_status").disabled = false;
+      </script>';
+      }
+      else{
+        echo '<script>
+        document.getElementById("btn_status").disabled = true;
+      </script>';
+      }
+    ?>
+    <button id="" style="margin-top:50px;" onclick="window.location.href='customer/schedule_requests.php'">Scheduled Requests</button><br>
+   
     <button id="achievement" style="margin-top:50px;" onclick="window.location.href='customer/achievement.php'">Your Achievements</button>
     </div>
 

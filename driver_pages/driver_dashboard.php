@@ -145,6 +145,8 @@ h1 {
             </tbody>
         </table>
 
+		<button style="margin-top: 20px;" onclick="window.location.href='driver_home.php'" class="btn btn-success btn-lg">Back</button>
+
 </div>
 </body>
 </html>

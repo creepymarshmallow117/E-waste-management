@@ -142,9 +142,10 @@ h1 {
 <body>
 <button class="logout-btn" onclick="window.location.href='../logout.php'">Logout</button>
 <div class="container" id="container">
+	<br>
 <form action="schedule_drive.php" method ="POST">
-<select id="select_driver" name="select_driver" placeholder="Pick a driver">
-        <option value="">Select a Driver...</option>
+<select id="select_driver" name="select_driver" class="form-select form-select mb-3" aria-label=".form-select-lg example">
+  <option selected>Select a Driver</option>
   <?php
             $sql = "SELECT drive_id FROM drive WHERE facility_id = ".$id['facility_id']." AND is_free=0";
             $result = mysqli_query($conn, $sql);
@@ -152,10 +153,10 @@ h1 {
                 echo '<option value="' .$row["drive_id"].'">' .$row["drive_id"]. '</option>';
             }
           ?>
-  </select>
+</select>
 
 <label for="schedule_date">schedule date:</label>
-<input type="date" id="schedule_date" name="schedule_date">
+<input data-provide="datepicker" type="date" id="schedule_date" name="schedule_date">
 
 <label for="start_time">Select a start time:</label>
 <input type="time" id="start_time" name="start_time">
