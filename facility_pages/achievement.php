@@ -194,7 +194,7 @@ h1 {
 <div class="container" id="container">
 <h5 style="margin-top: 30px; color:white;">Select date</h5>
 <form action="" method="post" style="display: block;">
-<input type="date" name="start_date" id="start_date" value="<?php echo $startdate; ?>"> <span style="color:white; font-size:20px;">To</span>
+<input type="date" name="start_date" id="start_date" value="<?php echo $startdate; ?>" onchange="this.form.submit()"> <span style="color:white; font-size:20px;">To</span>
 <input type="date" name="end_date" id="end_date" value="<?php  echo $enddate; ?>" onchange="this.form.submit()">
 </form>
 <?php

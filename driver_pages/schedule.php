@@ -7,10 +7,11 @@ if (!isset($_SESSION["loggedIn"]) || !$_SESSION["loggedIn"]) {
 }
 include '../sqlconn.php';
     $email = $_SESSION["email"];
-    $sqlid = "select drive_id from drive where email='$email';";
+    $sqlid = "select drive_id, facility_id from drive where email='$email';";
     $resultid = mysqli_query($conn, $sqlid);
     $rowid = mysqli_fetch_assoc($resultid);
     $id = $rowid['drive_id'];
+	$facilityid = $rowid['facility_id'];
 
   
 ?>
@@ -160,7 +161,7 @@ button:hover{
             </thead>
             <tbody>
             <?php
-              $sql4 = "SELECT d.drive_id, s.schedule_date, s.start_time, s.finish_time  FROM drive as d join schedule as s on d.drive_id = s.drive_id where d.facility_id=1 and d.is_free=1 and s.is_completed=0 and d.drive_id = $id;";
+              $sql4 = "SELECT d.drive_id, s.schedule_date, s.start_time, s.finish_time  FROM drive as d join schedule as s on d.drive_id = s.drive_id where d.facility_id=$facilityid and d.is_free=1 and s.is_completed=0 and d.drive_id = $id;";
               $result4 = mysqli_query($conn, $sql4);
               while ($row2 = mysqli_fetch_assoc($result4)) {
                   
